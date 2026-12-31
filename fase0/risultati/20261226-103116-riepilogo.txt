@@ -1,0 +1,90 @@
+
+=== baseline-caratteri ===
+sanità (positivo giusto tra 100): 36%
+morfologia              0%  (IC 95%: 0%-6%, n=60)
+controllo               0%  (IC 95%: 0%-9%, n=40)
+p morfologia vs controllo: 1.000
+  clitici             0/10
+  tempo_aspetto       0/10
+  modo                0/10
+  soggetto_sottinteso  0/10
+  derivazione         0/10
+  grafia              0/10
+  negazione           0/10
+  ruoli               0/10
+  quantita            0/10
+  preposizioni        0/10
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 52681.43it/s]
+
+=== BAAI/bge-m3 ===
+token per parola: 1.59
+sanità (positivo giusto tra 100): 93%
+morfologia             25%  (IC 95%: 16%-37%, n=60)
+controllo              22%  (IC 95%: 12%-38%, n=40)
+p morfologia vs controllo: 0.817
+  clitici             2/10
+  tempo_aspetto       3/10
+  modo                1/10
+  soggetto_sottinteso  3/10
+  derivazione         3/10
+  grafia              3/10
+  negazione           5/10
+  ruoli               0/10
+  quantita            2/10
+  preposizioni        2/10
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 26818.32it/s]
+
+=== intfloat/multilingual-e5-base ===
+token per parola: 1.59
+sanità (positivo giusto tra 100): 85%
+morfologia              2%  (IC 95%: 0%-9%, n=60)
+controllo               5%  (IC 95%: 1%-17%, n=40)
+p morfologia vs controllo: 0.559
+  clitici             0/10
+  tempo_aspetto       0/10
+  modo                0/10
+  soggetto_sottinteso  0/10
+  derivazione         0/10
+  grafia              1/10
+  negazione           1/10
+  ruoli               0/10
+  quantita            1/10
+  preposizioni        0/10
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 22150.42it/s]
+
+=== intfloat/multilingual-e5-large ===
+token per parola: 1.59
+sanità (positivo giusto tra 100): 90%
+morfologia             12%  (IC 95%: 6%-22%, n=60)
+controllo              15%  (IC 95%: 7%-29%, n=40)
+p morfologia vs controllo: 0.760
+  clitici             1/10
+  tempo_aspetto       2/10
+  modo                0/10
+  soggetto_sottinteso  1/10
+  derivazione         0/10
+  grafia              3/10
+  negazione           3/10
+  ruoli               0/10
+  quantita            2/10
+  preposizioni        1/10
+Loading weights:   0%|          | 0/134 [00:00<?, ?it/s]Loading weights: 100%|██████████| 134/134 [00:00<00:00, 12607.94it/s]
+
+=== nickprock/Italian-ModernBERT-base-embed-mmarco-mnrl ===
+token per parola: 1.44
+sanità (positivo giusto tra 100): 69%
+morfologia             10%  (IC 95%: 5%-20%, n=60)
+controllo               0%  (IC 95%: 0%-9%, n=40)
+p morfologia vs controllo: 0.076
+  clitici             1/10
+  tempo_aspetto       0/10
+  modo                0/10
+  soggetto_sottinteso  0/10
+  derivazione         1/10
+  grafia              4/10
+  negazione           0/10
+  ruoli               0/10
+  quantita            0/10
+  preposizioni        0/10
+
+Dettaglio per terzina in risultati/20261226-103116-dettaglio.csv

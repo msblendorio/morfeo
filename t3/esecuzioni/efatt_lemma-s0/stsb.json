@@ -1,0 +1,14 @@
+{
+  "modello": "efatt_lemma-s0",
+  "seme": 0,
+  "prima": {
+    "dev": 82.64472060288702,
+    "test": 77.64883368462357
+  },
+  "dopo": {
+    "dev": 81.22880492219113,
+    "test": 75.84441488859075
+  },
+  "passi": 1562,
+  "da": "t3/esecuzioni/efatt_lemma-f1-s0-lr0.003"
+}

@@ -1,0 +1,14 @@
+[build-system]
+requires = ["maturin>=1,<2"]
+build-backend = "maturin"
+
+[project]
+name = "morfeo"
+version = "0.2.0"
+description = "MORFEO compiled encoder for Italian text embeddings"
+license = { text = "Apache-2.0" }
+authors = [{ name = "Michele Sblendorio" }]
+requires-python = ">=3.9"
+
+[tool.maturin]
+features = ["pyo3/extension-module"]

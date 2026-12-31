@@ -1,0 +1,16 @@
+
+analizzatore             treebank   Words   UPOS  Lemmas  UFeats   clitici div.sbagl   par/s
+Stanza                   ISDT       99.2%  97.6%   98.0%   97.1%    68%/41         13    2762
+Stanza                   VIT        99.6%  97.7%   97.9%   95.5%    61%/61         25    2464
+Stanza                   PoSTWITA   92.3%  89.4%   88.6%   88.3%   nan%/0          21    3041
+Stanza + clitici         ISDT       99.3%  97.7%   98.1%   97.2%    98%/41         15    2392
+Stanza + clitici         VIT        99.7%  97.8%   98.0%   95.6%    92%/61         26    2327
+Stanza + clitici         PoSTWITA   92.6%  89.6%   88.9%   88.6%   nan%/0          21    2955
+spaCy it_core_news_lg    ISDT       89.7%  87.3%   87.6%   87.3%     0%/41          0   48331
+spaCy it_core_news_lg    VIT        85.7%  82.0%   82.8%   79.7%     0%/61          0   44957
+spaCy it_core_news_lg    PoSTWITA   86.1%  74.0%   76.5%   75.9%   nan%/0           0   48187
+
+Adatto secondo il protocollo (ISDT e VIT, parte dev):
+  Stanza: no, sotto soglia: clitici ISDT, clitici VIT (media Lemmas+UFeats 97.1%)
+  Stanza + clitici: sì (media Lemmas+UFeats 97.2%)
+  spaCy it_core_news_lg: no, sotto soglia: Words ISDT, Lemmas ISDT, UFeats ISDT, clitici ISDT, Words VIT, Lemmas VIT, UFeats VIT, clitici VIT (media Lemmas+UFeats 84.4%)

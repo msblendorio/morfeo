@@ -1,0 +1,86 @@
+
+=== baseline-caratteri ===
+sanità (positivo giusto tra 100): 34%
+morfologia              0%  (IC 95%: 0%-6%, n=60)
+controllo               0%  (IC 95%: 0%-9%, n=40)
+p morfologia vs controllo: 1.000
+  clitici             0/10
+  tempo_aspetto       0/10
+  modo                0/10
+  soggetto_sottinteso  0/10
+  derivazione         0/10
+  grafia              0/10
+  negazione           0/10
+  ruoli               0/10
+  quantita            0/10
+  preposizioni        0/10
+
+=== BAAI/bge-m3 ===
+token per parola: 1.58
+sanità (positivo giusto tra 100): 91%
+morfologia             23%  (IC 95%: 14%-35%, n=60)
+controllo              25%  (IC 95%: 14%-40%, n=40)
+p morfologia vs controllo: 1.000
+  clitici             2/10
+  tempo_aspetto       3/10
+  modo                1/10
+  soggetto_sottinteso  3/10
+  derivazione         3/10
+  grafia              2/10
+  negazione           5/10
+  ruoli               0/10
+  quantita            3/10
+  preposizioni        2/10
+
+=== intfloat/multilingual-e5-base ===
+token per parola: 1.58
+sanità (positivo giusto tra 100): 84%
+morfologia              2%  (IC 95%: 0%-9%, n=60)
+controllo               5%  (IC 95%: 1%-17%, n=40)
+p morfologia vs controllo: 0.559
+  clitici             0/10
+  tempo_aspetto       0/10
+  modo                0/10
+  soggetto_sottinteso  0/10
+  derivazione         0/10
+  grafia              1/10
+  negazione           1/10
+  ruoli               0/10
+  quantita            1/10
+  preposizioni        0/10
+
+=== intfloat/multilingual-e5-large ===
+token per parola: 1.58
+sanità (positivo giusto tra 100): 90%
+morfologia             10%  (IC 95%: 5%-20%, n=60)
+controllo              15%  (IC 95%: 7%-29%, n=40)
+p morfologia vs controllo: 0.531
+  clitici             1/10
+  tempo_aspetto       2/10
+  modo                0/10
+  soggetto_sottinteso  1/10
+  derivazione         0/10
+  grafia              2/10
+  negazione           3/10
+  ruoli               0/10
+  quantita            2/10
+  preposizioni        1/10
+
+=== nickprock/Italian-ModernBERT-base-embed-mmarco-mnrl ===
+token per parola: 1.44
+sanità (positivo giusto tra 100): 68%
+morfologia              8%  (IC 95%: 4%-18%, n=60)
+controllo               0%  (IC 95%: 0%-9%, n=40)
+p morfologia vs controllo: 0.150
+  clitici             1/10
+  tempo_aspetto       0/10
+  modo                0/10
+  soggetto_sottinteso  0/10
+  derivazione         1/10
+  grafia              3/10
+  negazione           0/10
+  ruoli               0/10
+  quantita            0/10
+  preposizioni        0/10
+
+Dettaglio per terzina in risultati/v1-dettaglio.csv

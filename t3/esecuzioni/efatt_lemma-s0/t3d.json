@@ -1,0 +1,17 @@
+{
+  "stsb": {
+    "dev": 81.35508760537145,
+    "test": 76.38878505671242
+  },
+  "mrr10": 21.69907217901488,
+  "copertura_stsb": {
+    "esatta": 99.06,
+    "assente": 0.82,
+    "minuscola": 0.12
+  },
+  "copertura_mmarcodev": {
+    "esatta": 97.7,
+    "assente": 1.92,
+    "minuscola": 0.38
+  }
+}

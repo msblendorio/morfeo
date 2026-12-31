@@ -1,0 +1,66 @@
+SIGMORPHON: 32239 parole tenute, 13914 scartate. Clitici: 2000.
+
+
+
+
+
+
+== TUTTE (SIGMORPHON) (n=32239) ==
+tokenizzatore                  tok/par  recall casuale   diff rispett in affisso intere
+XLM-R (BGE-M3, mE5)               3.17     30%     22%     +7     21%        52%     1%
+IT-ModernBERT                     3.07     35%     22%    +13     25%        40%     2%
+BERT italiano (dbmdz)             2.98     18%     21%     -3     12%        53%     2%
+Minerva-7B                        3.11     38%     22%    +15     32%        32%     2%
+Qwen3-Embedding                   3.63     44%     28%    +17     39%        49%     0%
+BPE 32k (Wikipedia it)            3.43     33%     25%     +8     26%        50%     1%
+Unigram 32k (Wikipedia it)        3.57     33%     27%     +5     21%        59%     2%
+
+== flessione (n=17924) ==
+tokenizzatore                  tok/par  recall casuale   diff rispett in affisso intere
+XLM-R (BGE-M3, mE5)               3.10     19%     22%     -4     19%        47%     1%
+IT-ModernBERT                     3.07     25%     22%     +3     25%        36%     2%
+BERT italiano (dbmdz)             2.94     12%     21%     -9     12%        48%     2%
+Minerva-7B                        3.05     38%     22%    +16     38%        26%     2%
+Qwen3-Embedding                   3.54     46%     27%    +18     46%        41%     0%
+BPE 32k (Wikipedia it)            3.38     27%     26%     +1     27%        44%     2%
+Unigram 32k (Wikipedia it)        3.53     20%     27%     -8     20%        53%     2%
+
+== derivazione (n=3938) ==
+tokenizzatore                  tok/par  recall casuale   diff rispett in affisso intere
+XLM-R (BGE-M3, mE5)               3.11     52%     21%    +31     47%        48%     1%
+IT-ModernBERT                     2.77     43%     18%    +25     36%        38%     3%
+BERT italiano (dbmdz)             2.88     40%     19%    +21     35%        54%     3%
+Minerva-7B                        2.98     36%     20%    +16     31%        38%     3%
+Qwen3-Embedding                   3.47     42%     25%    +17     36%        50%     0%
+BPE 32k (Wikipedia it)            3.19     44%     22%    +22     39%        47%     2%
+Unigram 32k (Wikipedia it)        3.29     53%     23%    +30     45%        54%     3%
+
+== flessione+derivazione (n=10319) ==
+tokenizzatore                  tok/par  recall casuale   diff rispett in affisso intere
+XLM-R (BGE-M3, mE5)               3.31     35%     23%    +12     16%        62%     0%
+IT-ModernBERT                     3.21     43%     22%    +21     21%        47%     1%
+BERT italiano (dbmdz)             3.11     18%     21%     -4      4%        63%     1%
+Minerva-7B                        3.26     38%     23%    +15     23%        41%     1%
+Qwen3-Embedding                   3.85     43%     28%    +15     29%        62%     0%
+BPE 32k (Wikipedia it)            3.60     37%     26%    +11     20%        60%     1%
+Unigram 32k (Wikipedia it)        3.75     40%     28%    +12     15%        71%     1%
+
+== composti e altro (n=58) ==
+tokenizzatore                  tok/par  recall casuale   diff rispett in affisso intere
+XLM-R (BGE-M3, mE5)               3.41     63%     22%    +40     55%        67%     2%
+IT-ModernBERT                     2.88     68%     18%    +50     59%        36%     2%
+BERT italiano (dbmdz)             3.24     68%     21%    +47     62%        57%     3%
+Minerva-7B                        3.57     33%     24%     +9     29%        72%     2%
+Qwen3-Embedding                   4.05     21%     29%     -8     14%        93%     2%
+BPE 32k (Wikipedia it)            3.64     56%     25%    +32     50%        69%     3%
+Unigram 32k (Wikipedia it)        3.64     68%     24%    +44     62%        60%     7%
+
+== clitici (n=2000) ==
+tokenizzatore                  tok/par  recall casuale   diff rispett in affisso intere
+XLM-R (BGE-M3, mE5)               3.89     67%     25%    +42     56%         1%     0%
+IT-ModernBERT                     3.77     48%     25%    +23     34%        19%     0%
+BERT italiano (dbmdz)             3.53     47%     22%    +25     36%        10%     0%
+Minerva-7B                        3.56      4%     23%    -19      5%        35%     0%
+Qwen3-Embedding                   4.43     15%     30%    -15     17%        51%     0%
+BPE 32k (Wikipedia it)            4.05     32%     27%     +4     26%        36%     0%
+Unigram 32k (Wikipedia it)        4.01     44%     27%    +17     31%        10%     0%

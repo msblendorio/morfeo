@@ -1,0 +1,10 @@
+Prove del tasso di apprendimento (protocollo T2), 26 dic 2026, seme 0, 2.000 passi.
+Perdita di convalida al passo 2.000 (da t2/esecuzioni/*-prova2000/log.jsonl). Confrontabile solo dentro la stessa variante.
+
+variante    3e-4    6e-4    scelto
+bpe         6.624   5.554   6e-4
+unigram     5.821   4.943   6e-4
+bpe_morf    6.072   5.170   6e-4
+fatt        4.646   4.217   6e-4
+
+Nessuna divergenza. Velocità ~28.500 posizioni/s (MPS, M5 Pro).

@@ -1,0 +1,12 @@
+{
+  "variante": "bpe_morf",
+  "seme": 0,
+  "lr": 0.001,
+  "passi": 2000,
+  "uscita": null,
+  "parametri": 42032384,
+  "esempi_train": 555870,
+  "passi_totali": 17372,
+  "dispositivo": "mps",
+  "torch": "2.16.0"
+}

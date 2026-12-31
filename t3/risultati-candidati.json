@@ -1,0 +1,62 @@
+{
+  "nickprock/Italian-ModernBERT-base-embed-mmarco-mnrl": {
+    "parametri": 134907648,
+    "dev": 74.14275045495964,
+    "test": 66.58370242335772,
+    "secondi": 296
+  },
+  "nickprock/mmarco-bert-base-italian-uncased": {
+    "parametri": 109927680,
+    "dev": 71.93720551651944,
+    "test": 65.08722665386435,
+    "secondi": 165
+  },
+  "nickprock/sentence-bert-base-italian-xxl-uncased": {
+    "parametri": 110695680,
+    "dev": 86.1019768576156,
+    "test": 82.050569416549,
+    "secondi": 198
+  },
+  "nickprock/zagreus-0.4B-ita-embeddings": {
+    "parametri": 437760960,
+    "dev": 53.689255793789194,
+    "test": 42.518442379125105,
+    "secondi": 1774
+  },
+  "alphaedge-ai/granite-embedding-107m-ita-32768": {
+    "parametri": 23576448,
+    "dev": 78.84257992502802,
+    "test": 73.47950601790406,
+    "secondi": 25
+  },
+  "ibm-granite/granite-embedding-97m-multilingual-r2": {
+    "parametri": 97441152,
+    "dev": 77.9791017077718,
+    "test": 72.12289736346995,
+    "secondi": 201
+  },
+  "intfloat/multilingual-e5-small": {
+    "parametri": 117653760,
+    "dev": 83.7943876171876,
+    "test": 78.21123841382503,
+    "secondi": 68
+  },
+  "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2": {
+    "parametri": 117653760,
+    "dev": 83.87465183297036,
+    "test": 80.39290545949972,
+    "secondi": 76
+  },
+  "ibm-granite/granite-embedding-107m-multilingual": {
+    "parametri": 106994304,
+    "dev": 78.82378990671177,
+    "test": 73.57139724540296,
+    "secondi": 117
+  },
+  "alphaedge-ai/multilingual-e5-small-ita-32768": {
+    "parametri": 34222464,
+    "dev": 83.79697854424482,
+    "test": 78.26442562842315,
+    "secondi": 79
+  }
+}

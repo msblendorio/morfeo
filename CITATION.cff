@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "MORFEO: Replacing the Tokenizer for Italian Text Embeddings (code)"
+authors:
+  - family-names: Sblendorio
+    given-names: Michele
+    affiliation: Independent Researcher
+    orcid: "https://orcid.org/0009-0004-2353-052X"
+license: Apache-2.0
+repository-code: "https://github.com/msblendorio/morfeo"
+keywords:
+  - Italian
+  - text embeddings
+  - tokenization
+  - morphology
+  - lemmatization

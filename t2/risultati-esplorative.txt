@@ -1,0 +1,52 @@
+== Terzine v1 della fase 0 (modelli di embedding), % vinte, media dei 3 semi ==
+variante    sanità  morfologia  controllo   semi morfologia / controllo
+bpe            46%        0.6%       0.8%   2 0 0 / 2 0 0
+unigram        53%        5.0%       0.0%   8 5 2 / 0 0 0
+bpe_morf       46%        1.7%       0.8%   2 2 2 / 0 2 0
+fatt           61%        3.3%       0.0%   5 2 3 / 0 0 0
+
+Per fenomeno (vinte su 30 = 10 terzine x 3 semi):
+fenomeno                   bpe   unigram  bpe_morf      fatt
+clitici                      0         3         0         0
+tempo_aspetto                1         2         3         0
+modo                         0         1         0         0
+soggetto_sottinteso          0         0         0         0
+derivazione                  0         0         0         0
+grafia                       0         3         0         6
+negazione                    0         0         0         0
+ruoli                        1         0         1         0
+quantita                     0         0         0         0
+preposizioni                 0         0         0         0
+
+== Sonde UD ISDT (encoder congelati), accuratezza % su test, media dei 3 semi ==
+Fattorizzata: falsata (UPOS e tratti nell'ingresso), si riporta ma non si confronta.
+
+ultimo strato (8)
+attributo  maggiorit.       bpe   unigram  bpe_morf      fatt
+UPOS            23.6      92.5      92.2      93.1      97.2
+Number          44.5      91.5      91.8      92.7      97.3
+Gender          53.2      92.3      92.2      93.1      97.7
+Person          87.2      97.5      97.5      97.6      98.6
+Tense           84.3      96.5      96.7      96.6      98.1
+Mood            89.2      98.1      98.5      98.1      98.6
+VerbForm        81.8      96.5      96.4      96.6      98.6
+
+strato migliore (scelto sul test: ottimistico)
+attributo  maggiorit.       bpe   unigram  bpe_morf      fatt
+UPOS            23.6      93.8      93.6      94.5      97.4
+Number          44.5      94.0      94.2      94.9      98.0
+Gender          53.2      94.5      94.4      94.9      98.2
+Person          87.2      97.6      97.5      97.6      99.3
+Tense           84.3      96.9      96.7      97.0      98.7
+Mood            89.2      98.3      98.5      98.1      99.2
+VerbForm        81.8      97.1      96.9      97.1      98.8
+
+strato 0 (ingresso)
+attributo  maggiorit.       bpe   unigram  bpe_morf      fatt
+UPOS            23.6      86.2      85.4      88.5      96.6
+Number          44.5      91.4      91.1      93.3      98.0
+Gender          53.2      92.0      91.3      92.6      98.2
+Person          87.2      95.3      95.7      95.8      99.3
+Tense           84.3      93.2      93.1      94.8      98.7
+Mood            89.2      95.6      96.3      96.0      99.2
+VerbForm        81.8      93.6      93.1      95.1      98.7

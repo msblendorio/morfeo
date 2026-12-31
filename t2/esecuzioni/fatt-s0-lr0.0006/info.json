@@ -1,0 +1,12 @@
+{
+  "variante": "fatt",
+  "seme": 0,
+  "lr": 0.0006,
+  "passi": null,
+  "uscita": null,
+  "parametri": 42104853,
+  "esempi_train": 555870,
+  "passi_totali": 17372,
+  "dispositivo": "mps",
+  "torch": "2.16.0"
+}

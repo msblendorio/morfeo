@@ -1,0 +1,38 @@
+{
+  "wikipedia_val": {
+    "unita_stanza": 630971,
+    "v1": {
+      "lemmi_ritrovati": 96.45,
+      "analisi_complete_ritrovate": 91.83,
+      "unita_su_stanza": 1.017
+    },
+    "v2_senza_contesto": {
+      "lemmi_ritrovati": 96.94,
+      "analisi_complete_ritrovate": 92.29,
+      "unita_su_stanza": 1.011
+    },
+    "v2": {
+      "lemmi_ritrovati": 97.4,
+      "analisi_complete_ritrovate": 93.96,
+      "unita_su_stanza": 1.011
+    }
+  },
+  "web_mmarco_sviluppo": {
+    "unita_stanza": 140534,
+    "v1": {
+      "lemmi_ritrovati": 97.36,
+      "analisi_complete_ritrovate": 91.38,
+      "unita_su_stanza": 1.0
+    },
+    "v2_senza_contesto": {
+      "lemmi_ritrovati": 97.74,
+      "analisi_complete_ritrovate": 93.31,
+      "unita_su_stanza": 0.999
+    },
+    "v2": {
+      "lemmi_ritrovati": 98.49,
+      "analisi_complete_ritrovate": 95.01,
+      "unita_su_stanza": 0.999
+    }
+  }
+}

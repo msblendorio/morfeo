@@ -1,0 +1,11 @@
+{
+  "comando": "fase1",
+  "seme": 0,
+  "lr": 0.003,
+  "passi": null,
+  "solo_lemma": false,
+  "parametri": 33808896,
+  "parametri_ingresso": 12317184,
+  "esempi_train": 555870,
+  "passi_totali": 4343
+}

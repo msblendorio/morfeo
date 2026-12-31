@@ -1,0 +1,26 @@
+{
+  "forme_in_tabella": 1168193,
+  "token_convalida": 592039,
+  "copertura": 98.43,
+  "accordo_su_coperti": {
+    "completo": 94.95,
+    "lemmi": 98.88,
+    "divisione": 99.81,
+    "upos": 95.46
+  },
+  "accordo_su_tutti": {
+    "completo": 93.46,
+    "lemmi": 97.33
+  },
+  "token_con_clitici": 38829,
+  "divisione_clitici_ok": 99.68,
+  "quota_ambigue": 14.0,
+  "ambigue_completo": 70.9,
+  "ambigue_lemmi": 93.72,
+  "pre_tokenizzazione_uguale_a_stanza": 97.42,
+  "parole_al_secondo": 2472708,
+  "riferimento_parole_al_secondo": {
+    "bpe": 1198240,
+    "unigram": 962827
+  }
+}

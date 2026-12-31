@@ -1,0 +1,18 @@
+[package]
+name = "morfeo"
+version = "0.2.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "MORFEO compiled encoder for Italian: text to factored input ids (lemma, UPOS, features, capitalisation)"
+
+[lib]
+name = "morfeo"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+pyo3 = { version = "*", features = ["abi3-py39"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+unicode-normalization = "0.1"
+unicode-general-category = "*"
+crc32fast = "1"

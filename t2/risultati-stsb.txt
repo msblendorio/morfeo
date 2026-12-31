@@ -1,0 +1,9 @@
+variante   semi          test    dev test prima
+bpe           3   60.24 ±0.81  67.41      50.01   semi: 60.21, 59.45, 61.07
+unigram       3   60.91 ±0.59  68.37      47.85   semi: 61.03, 60.27, 61.43
+bpe_morf      3   60.69 ±0.64  67.71      49.63   semi: 60.46, 60.21, 61.41
+fatt          3   63.26 ±0.78  70.88      46.58   semi: 62.59, 63.07, 64.12
+
+Criterio: fatt 63.26 >= max(bpe, unigram) - 2 = 58.91, divergenze: 0 -> non peggiore: si passa a T3
+
+Generato il 28/12/2026 09:50 da t2/riepilogo.py. Test = Spearman x100 su STS-B italiano (test), dopo il passaggio con mMARCO; dev e 'test prima' esplorativi.

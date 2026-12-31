@@ -1,0 +1,7 @@
+treebank  analizzatore  parole   lemma  tratti
+ISDT      Stanza      8916   98.6%   97.5%
+ISDT      spaCy       8929   97.9%   96.8%
+VIT       Stanza     23020   98.7%   95.2%
+VIT       spaCy      23044   97.2%   93.3%
+PoSTWITA  Stanza     11023   98.0%   94.9%
+PoSTWITA  spaCy      10854   93.9%   87.2%

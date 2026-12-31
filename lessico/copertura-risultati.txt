@@ -1,0 +1,18 @@
+Parole nel campione: 10,000,129  forme diverse: 313,951
+Coperte da Morph-it!: 85.6% delle occorrenze, 22.0% delle forme diverse
+Non coperte: 14.4%, di cui con iniziale maiuscola (nomi propri, probabilmente): 11.2% del totale
+
+Voci più frequenti necessarie per coprire il testo:
+    voci   forme   lemmi
+   5,000   76.7%   82.8%
+  10,000   83.2%   88.2%
+  20,000   88.8%   92.3%
+  32,000   91.8%   94.4%
+  50,000   94.2%   96.0%
+ 100,000   97.0%   98.0%
+
+Non coperte, le 40 più frequenti:
+of (13,445), the (9,423), º (8,297), m (7,047), and (6,438), ª (6,126), n (5,339), s (5,052), tanzania (4,333), d (3,529), p (2,686), to (2,494), l (2,409), est (2,335), et (2,323), ward (2,242), x (2,205), ½ (2,188), t (2,121), des (2,041), r (2,016), ovest (1,954), for (1,881), j (1,858), h (1,850), k (1,776), du (1,743), award (1,722), isbn (1,720), you (1,688), u (1,658), rural (1,580), love (1,509), awards (1,364), st (1,320), der (1,319), oblast' (1,225), sonic (1,224), records (1,219), y (1,178)
+
+Non coperte e scritte in minuscolo nel testo (quindi non nomi propri), le 40 più frequenti:
+of (13,207), the (9,376), º (8,297), and (6,285), ª (6,126), s (5,052), m (4,820), n (4,190), et (2,237), x (2,205), ward (2,158), to (2,089), des (1,958), est (1,893), for (1,628), du (1,585), rural (1,577), ovest (1,528), der (1,319), style (1,093), align (1,075), pp (1,043), y (966), en (920), from (910), t (887), p (855), amphoe (844), mm (836), und (826), rapper (810), municipalité (802), org (778), with (770), h (746), cm (726), rajon (696), feat (694), at (691), th (677)

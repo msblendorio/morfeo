@@ -1,0 +1,18 @@
+{'analizzatore': 'Stanza', 'treebank': 'ISDT', 'Words': 0.9946688439556217, 'UPOS': 0.977282551270352, 'Lemmas': 0.9779549493300034, 'UFeats': 0.9734402766437731, 'clitici': 0.7631578947368421, 'n_clitici': 38, 'parole_al_secondo': 2643.086718022362}
+{'analizzatore': 'Stanza', 'treebank': 'VIT', 'Words': 0.9947954260532614, 'UPOS': 0.9735212551760818, 'Lemmas': 0.980397371120313, 'UFeats': 0.9531588344793527, 'clitici': 0.5977011494252874, 'n_clitici': 87, 'parole_al_secondo': 2657.9346046474816}
+{'analizzatore': 'Stanza', 'treebank': 'PoSTWITA', 'Words': 0.9328112278525181, 'UPOS': 0.9000116310626914, 'Lemmas': 0.9001667118985771, 'UFeats': 0.8898538363121777, 'clitici': 0.5102040816326531, 'n_clitici': 49, 'parole_al_secondo': 3083.050024624285}
+{'analizzatore': 'spaCy it_core_news_lg', 'treebank': 'ISDT', 'Words': 0.8888557065352646, 'UPOS': 0.8672539943258175, 'Lemmas': 0.8648648648648649, 'UFeats': 0.8648648648648649, 'clitici': 0.0, 'n_clitici': 38, 'parole_al_secondo': 48330.561181081786}
+{'analizzatore': 'spaCy it_core_news_lg', 'treebank': 'VIT', 'Words': 0.9029780564263323, 'UPOS': 0.8660658307210032, 'Lemmas': 0.8732758620689656, 'UFeats': 0.8457680250783699, 'clitici': 0.0, 'n_clitici': 87, 'parole_al_secondo': 52806.95026324837}
+{'analizzatore': 'spaCy it_core_news_lg', 'treebank': 'PoSTWITA', 'Words': 0.8522968197879859, 'UPOS': 0.7356890459363957, 'Lemmas': 0.7517078916372203, 'UFeats': 0.743698468786808, 'clitici': 0.0, 'n_clitici': 49, 'parole_al_secondo': 48865.069065206924}
+
+analizzatore             treebank   Words   UPOS  Lemmas  UFeats   clitici   par/s
+Stanza                   ISDT       99.5%  97.7%   97.8%   97.3%    76%/38     2643
+Stanza                   VIT        99.5%  97.4%   98.0%   95.3%    60%/87     2658
+Stanza                   PoSTWITA   93.3%  90.0%   90.0%   89.0%    51%/49     3083
+spaCy it_core_news_lg    ISDT       88.9%  86.7%   86.5%   86.5%     0%/38    48331
+spaCy it_core_news_lg    VIT        90.3%  86.6%   87.3%   84.6%     0%/87    52807
+spaCy it_core_news_lg    PoSTWITA   85.2%  73.6%   75.2%   74.4%     0%/49    48865
+
+Adatto secondo il protocollo (ISDT e VIT):
+  Stanza: no, sotto soglia: clitici ISDT, clitici VIT (media Lemmas+UFeats 97.1%)
+  spaCy it_core_news_lg: no, sotto soglia: Words ISDT, Lemmas ISDT, UFeats ISDT, clitici ISDT, Words VIT, Lemmas VIT, UFeats VIT, clitici VIT (media Lemmas+UFeats 86.2%)
