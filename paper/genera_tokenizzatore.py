@@ -12,7 +12,7 @@ NUMERI = {}
 
 
 def num(nome, valore, cifre=1):
-    NUMERI[nome] = f"{valore:.{cifre}f}" if isinstance(valore, float) else str(valore)
+    NUMERI[nome] = (f"{valore:.{cifre}f}" if isinstance(valore, float) else str(valore)).replace("-", r"\ensuremath{-}")
 
 
 def tabella(nome, didascalia, etichetta, colonne, testa, righe, nota=None):
@@ -272,6 +272,9 @@ def costo():
     v3d = json.loads((R / "t3/risultati-t3d-velocita.json").read_text())
     num("treDSuAnalizzatore", f"{round(v3d['parole_al_secondo_memoria_vuota'] / an, -1):,.0f}".replace(",", "{,}"))
     num("treDSottoBpe", vel["bpe"] / v3d["parole_al_secondo_memoria_vuota"], 1)
+    rust = json.loads((R / "t3/risultati-velocita-v2.json").read_text())["v2_rust"]
+    num("costoRustSuAnalizzatore", f"{round(rust / an, -1):,.0f}".replace(",", "{,}"))
+    num("costoRustSottoBpe", vel["bpe"] / rust, 1)
     # positions per word (space-separated words in the validation set) and e5's 510-position limit
     e5 = json.loads((R / "t3/risultati-posizioni-e5.json").read_text())
     assert e5["parole"] == vel["parole"]
@@ -318,7 +321,7 @@ def candidati():
             ("nickprock/mmarco-bert-base-italian-uncased", "Italian BERT (mMARCO)", "")]
     corpo = [f"\\texttt{{{n}}} & {d[k]['parametri'] / 1e6:.1f} & {d[k]['test']:.2f} & {d[k]['dev']:.2f}" for k, n, _ in nomi]
     tabella("candidati", r"Existing embedding models on the same STS-B Italian test (Spearman $\times 100$), measured by us with mean pooling as configured by each model. "
-            r"Exploratory: used to choose the base model for the transfer experiment.",
+            r"Exploratory: used to choose the base model for the transfer experiment. Computed in 32-bit precision; Table~\ref{tab:t3c} uses bf16, hence differences of 0.01.",
             "tab:candidati", "lccc", r"Model & Params (M) & Test & Dev", corpo)
     e5, rid = d["intfloat/multilingual-e5-small"], d["alphaedge-ai/multilingual-e5-small-ita-32768"]
     num("efiveTest", e5["test"], 2); num("efiveRidTest", rid["test"], 2)
