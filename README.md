@@ -6,7 +6,7 @@
 
 A morphological analyzer splits text into syntactic words (clitic pronouns are separated from their verbs), and each word takes one position. Its vector is the sum of a lemma embedding and embeddings for part of speech, morphological features and capitalisation. The vocabulary lists these ingredients (about 32,000 entries), not fragments of text.
 
-This repository contains the research code of the paper *MORFEO: Replacing the Tokenizer for Italian Text Embeddings* (Michele Sblendorio, 2026; link to follow), published as it was used for the experiments. File, function and variable names are in Italian; comments and docstrings are in English.
+This repository contains the research code of the paper *MORFEO: Replacing the Tokenizer for Italian Text Embeddings* (Michele Sblendorio, 2027; link to follow), published as it was used for the experiments. File, function and variable names are in Italian; comments and docstrings are in English.
 
 ## Layout
 
@@ -23,7 +23,7 @@ Each step has a protocol (`protocollo*.md`), written and approved before its res
 | `morfeo-rs/` | Compiled encoder in Rust with Python bindings (package `morfeo`), identical outputs to `t3/morfeo_v2.py` | 8 |
 | `paper/` | Generators of every number and table of the paper from the result files | – |
 
-Result files of each step (`risultati*`, `t2/esecuzioni/*/*.json`, `t3/esecuzioni/*/*.json`) are included. `python3 paper/genera_tokenizzatore.py` reads them to regenerate the numbers of the paper; the cost and vocabulary figures also need the encoded data produced by `t2/prepara.py`. Model weights, corpora and intermediate data are not included.
+Result files of each step (`risultati*`, `t2/esecuzioni/*/*.json`, `t3/esecuzioni/*/*.json`) are included. `python3 paper/genera_tokenizzatore.py` reads them to regenerate the numbers of the paper; the cost and vocabulary figures also need the encoded data produced by `t2/prepara.py`. Corpora, intermediate data and the weights of the experiments are not included. The released model, MORFEO-e5-small-ita, and the compiled table (`morfeo-v2.json`) are on Hugging Face: https://huggingface.co/msblend/morfeo-e5-small-ita.
 
 ## Requirements
 
