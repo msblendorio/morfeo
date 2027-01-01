@@ -17,13 +17,13 @@ Each step has a protocol (`protocollo*.md`), written and approved before its res
 | `t0/` | How subword tokenizers segment Italian words, against SIGMORPHON 2022 morpheme boundaries | 3 |
 | `t1/` | Choice of the analyzer (Stanza, spaCy) on UD treebanks, and the Morph-it!-based clitic splitter (`clitici.py`, `analizzatore.py`) | 4.1 |
 | `t2/` | Corpus, factored encoding (`prepara.py`), BERT encoders with four inputs (`modello.py`, `addestra.py`), contrastive fine-tuning and STS-B (`embedding.py`) | 4.2, 5 |
-| `t3/` | Controls (T3a), transfer to multilingual E5 small (`t3c.py`), compiled MORFEO (`t3d.py`, `morfeo_v2.py`), Italian WiC (`wic.py`) | 6–8 |
+| `t3/` | Controls (T3a), transfer to multilingual E5 small (`t3c.py`), compiled MORFEO (`t3d.py`, revised tables in `morfeo_v2.py` and `morfeo_v3.py`), Italian WiC (`wic.py`) | 6–8 |
 | `fase0/` | Diagnostic triplets and their evaluation (`valuta.py`) | Appendix A |
 | `lessico/` | Coverage of Morph-it! on Italian Wikipedia | – |
-| `morfeo-rs/` | Compiled encoder in Rust with Python bindings (package `morfeo`), identical outputs to `t3/morfeo_v2.py` | 8 |
+| `morfeo-rs/` | Compiled encoder in Rust with Python bindings (package `morfeo`, `pip install morfeo`), identical outputs to `t3/morfeo_v3.py`; the v2 checks (`verifica_rust.py`, `velocita_v2.py`) need commit `a1ccbc5` | 8 |
 | `paper/` | Generators of every number and table of the paper from the result files | – |
 
-Result files of each step (`risultati*`, `t2/esecuzioni/*/*.json`, `t3/esecuzioni/*/*.json`) are included. `python3 paper/genera_tokenizzatore.py` reads them to regenerate the numbers of the paper; the cost and vocabulary figures also need the encoded data produced by `t2/prepara.py`. Corpora, intermediate data and the weights of the experiments are not included. The released model, MORFEO-e5-small-ita, and the compiled table (`morfeo-v2.json`) are on Hugging Face: https://huggingface.co/msblend/morfeo-e5-small-ita.
+Result files of each step (`risultati*`, `t2/esecuzioni/*/*.json`, `t3/esecuzioni/*/*.json`) are included. `python3 paper/genera_tokenizzatore.py` reads them to regenerate the numbers of the paper; the cost and vocabulary figures also need the encoded data produced by `t2/prepara.py`. Corpora, intermediate data and the weights of the experiments are not included. The released model, MORFEO-e5-small-ita, and the compiled table (`morfeo-v3.json`) are on Hugging Face: https://huggingface.co/msblend/morfeo-e5-small-ita.
 
 ## Requirements
 

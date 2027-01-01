@@ -1,14 +1,29 @@
 [build-system]
-requires = ["maturin>=1,<2"]
+requires = ["maturin>=1.8,<2"]
 build-backend = "maturin"
 
 [project]
 name = "morfeo"
-version = "0.2.0"
-description = "MORFEO compiled encoder for Italian text embeddings"
-license = { text = "Apache-2.0" }
+version = "0.3.0"
+description = "MORFEO: a morphological input that replaces the subword tokenizer for Italian text embeddings"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
 authors = [{ name = "Michele Sblendorio" }]
 requires-python = ">=3.9"
+keywords = ["italian", "tokenizer", "morphology", "embeddings", "nlp"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Science/Research",
+  "Natural Language :: Italian",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Rust",
+  "Topic :: Text Processing :: Linguistic",
+]
+
+[project.urls]
+Repository = "https://github.com/msblendorio/morfeo"
+Model = "https://huggingface.co/msblend/morfeo-e5-small-ita"
 
 [tool.maturin]
 features = ["pyo3/extension-module"]

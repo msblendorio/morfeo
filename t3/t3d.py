@@ -141,7 +141,7 @@ def sviluppo():
     (R / "t3" / "risultati-t3d-velocita.json").write_text(json.dumps(r, indent=2))
 
 
-def misura(cartelle, cod=None, nome="t3d"):
+def misura(cartelle, cod=None, nome="t3d", con_wic=True):
     """cod: alternative encoder (e.g. morfeo_v2.codifica); nome: output files <nome>.json and wic_<nome>.json."""
     global codifica, copertura
     if cod is not None:
@@ -187,6 +187,8 @@ def misura(cartelle, cod=None, nome="t3d"):
         r = {"stsb": stsb, "mrr10": mrr, "copertura_stsb": cop_s, "copertura_mmarcodev": cop_m}
         (cartella / f"{nome}.json").write_text(json.dumps(r, indent=2))
         print(cartella.name, r, flush=True)
+    if not con_wic:
+        return
     embedding.codifica = codifica  # WiC: the function is imported at call time
     wic.misura(cartelle, "wic_compilato.json" if nome == "t3d" else f"wic_{nome}.json")
 

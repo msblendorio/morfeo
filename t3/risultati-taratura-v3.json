@@ -1,0 +1,110 @@
+{
+  "oro_ud_sviluppo": {
+    "isdt": {
+      "v1": {
+        "lemmi": 96.88,
+        "lemma+UPOS": 92.63
+      },
+      "v2": {
+        "lemmi": 97.58,
+        "lemma+UPOS": 94.9
+      },
+      "soglia0.95 m3.0 generici0": {
+        "lemmi": 97.82,
+        "lemma+UPOS": 95.49
+      },
+      "soglia0.95 m3.0 generici1": {
+        "lemmi": 97.89,
+        "lemma+UPOS": 95.69
+      },
+      "soglia0.95 m1.0 generici1": {
+        "lemmi": 97.89,
+        "lemma+UPOS": 95.71
+      },
+      "soglia0.9 m3.0 generici1": {
+        "lemmi": 97.82,
+        "lemma+UPOS": 95.55
+      }
+    },
+    "vit": {
+      "v1": {
+        "lemmi": 96.37,
+        "lemma+UPOS": 92.74
+      },
+      "v2": {
+        "lemmi": 97.59,
+        "lemma+UPOS": 94.96
+      },
+      "soglia0.95 m3.0 generici0": {
+        "lemmi": 97.68,
+        "lemma+UPOS": 95.34
+      },
+      "soglia0.95 m3.0 generici1": {
+        "lemmi": 97.77,
+        "lemma+UPOS": 95.55
+      },
+      "soglia0.95 m1.0 generici1": {
+        "lemmi": 97.8,
+        "lemma+UPOS": 95.57
+      },
+      "soglia0.9 m3.0 generici1": {
+        "lemmi": 97.76,
+        "lemma+UPOS": 95.42
+      }
+    }
+  },
+  "wikipedia_val": {
+    "unita_stanza": 630971,
+    "v1": {
+      "lemmi_ritrovati": 96.45,
+      "analisi_complete_ritrovate": 91.83
+    },
+    "v2": {
+      "lemmi_ritrovati": 97.4,
+      "analisi_complete_ritrovate": 93.96
+    },
+    "soglia0.95 m3.0 generici0": {
+      "lemmi_ritrovati": 97.5,
+      "analisi_complete_ritrovate": 94.33
+    },
+    "soglia0.95 m3.0 generici1": {
+      "lemmi_ritrovati": 97.54,
+      "analisi_complete_ritrovate": 94.49
+    },
+    "soglia0.95 m1.0 generici1": {
+      "lemmi_ritrovati": 97.55,
+      "analisi_complete_ritrovate": 94.5
+    },
+    "soglia0.9 m3.0 generici1": {
+      "lemmi_ritrovati": 97.52,
+      "analisi_complete_ritrovate": 94.4
+    }
+  },
+  "web_mmarco_sviluppo": {
+    "unita_stanza": 140534,
+    "v1": {
+      "lemmi_ritrovati": 97.36,
+      "analisi_complete_ritrovate": 91.38
+    },
+    "v2": {
+      "lemmi_ritrovati": 98.49,
+      "analisi_complete_ritrovate": 95.01
+    },
+    "soglia0.95 m3.0 generici0": {
+      "lemmi_ritrovati": 98.64,
+      "analisi_complete_ritrovate": 95.62
+    },
+    "soglia0.95 m3.0 generici1": {
+      "lemmi_ritrovati": 98.71,
+      "analisi_complete_ritrovate": 95.78
+    },
+    "soglia0.95 m1.0 generici1": {
+      "lemmi_ritrovati": 98.71,
+      "analisi_complete_ritrovate": 95.79
+    },
+    "soglia0.9 m3.0 generici1": {
+      "lemmi_ritrovati": 98.7,
+      "analisi_complete_ritrovate": 95.69
+    }
+  }
+}

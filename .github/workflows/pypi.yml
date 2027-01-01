@@ -1,0 +1,49 @@
+# Builds the wheels of morfeo-rs and publishes them on PyPI with Trusted Publishing (no token) when a tag v* is pushed.
+name: pypi
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch: # build only, nothing is published
+permissions:
+  contents: read
+jobs:
+  wheels:
+    strategy:
+      matrix:
+        include:
+          - { os: ubuntu-latest, target: x86_64 }
+          - { os: ubuntu-latest, target: aarch64 }
+          - { os: macos-latest, target: universal2-apple-darwin }
+          - { os: windows-latest, target: x64 }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: PyO3/maturin-action@v1
+        with:
+          target: ${{ matrix.target }}
+          manylinux: auto
+          working-directory: morfeo-rs
+          args: --release --out dist
+      - uses: actions/upload-artifact@v4
+        with: { name: "wheel-${{ matrix.os }}-${{ matrix.target }}", path: morfeo-rs/dist }
+  sdist:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: PyO3/maturin-action@v1
+        with: { command: sdist, working-directory: morfeo-rs, args: --out dist }
+      - uses: actions/upload-artifact@v4
+        with: { name: sdist, path: morfeo-rs/dist }
+  publish:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [wheels, sdist]
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: dist, merge-multiple: true }
+      - uses: pypa/gh-action-pypi-publish@release/v1

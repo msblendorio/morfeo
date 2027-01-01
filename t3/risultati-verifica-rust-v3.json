@@ -1,0 +1,74 @@
+{
+  "stsb": {
+    "testi": 5758,
+    "posizioni": 80060,
+    "testi_diversi": 0,
+    "tabella_oov_uguale": true,
+    "secondi_python": 0.1,
+    "secondi_rust": 0.1,
+    "esempi_diversi": []
+  },
+  "wic": {
+    "testi": 2000,
+    "posizioni": 66004,
+    "testi_diversi": 0,
+    "tabella_oov_uguale": true,
+    "secondi_python": 0.1,
+    "secondi_rust": 0.1,
+    "esempi_diversi": []
+  },
+  "terzine": {
+    "testi": 300,
+    "posizioni": 1938,
+    "testi_diversi": 0,
+    "tabella_oov_uguale": true,
+    "secondi_python": 0.0,
+    "secondi_rust": 0.0,
+    "esempi_diversi": []
+  },
+  "ud": {
+    "testi": 1046,
+    "posizioni": 22334,
+    "testi_diversi": 0,
+    "tabella_oov_uguale": true,
+    "secondi_python": 0.0,
+    "secondi_rust": 0.0,
+    "esempi_diversi": []
+  },
+  "val": {
+    "testi": 1280,
+    "posizioni": 638077,
+    "testi_diversi": 0,
+    "tabella_oov_uguale": true,
+    "secondi_python": 1.9,
+    "secondi_rust": 0.4,
+    "esempi_diversi": []
+  },
+  "mmarco": {
+    "testi": 397612,
+    "posizioni": 16376411,
+    "testi_diversi": 0,
+    "tabella_oov_uguale": true,
+    "secondi_python": 28.3,
+    "secondi_rust": 11.2,
+    "esempi_diversi": []
+  },
+  "mmarcodev": {
+    "testi": 618641,
+    "posizioni": 45310070,
+    "testi_diversi": 0,
+    "tabella_oov_uguale": true,
+    "secondi_python": 90.6,
+    "secondi_rust": 37.4,
+    "esempi_diversi": []
+  },
+  "train": {
+    "testi": 125633,
+    "posizioni": 63761264,
+    "testi_diversi": 0,
+    "tabella_oov_uguale": true,
+    "secondi_python": 140.6,
+    "secondi_rust": 49.9,
+    "esempi_diversi": []
+  }
+}

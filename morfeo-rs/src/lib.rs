@@ -1,8 +1,8 @@
-//! Compiled MORFEO v2: from text to the identifiers of the factored input (lemma, UPOS, features, capitalisation).
-//! Reproduces t3/morfeo_v2.py (Compilatore(2).token) and t2/prepara.py (codifica_fatt) exactly: same outputs,
-//! verified with t3/verifica_rust.py. Character classes follow Python's definitions (str.isalpha, re \w, \d, \s).
+//! Compiled MORFEO v3: from text to the identifiers of the factored input (lemma, UPOS, features, capitalisation).
+//! Reproduces t3/morfeo_v3.py (Compilatore.token) and t2/prepara.py (codifica_fatt) exactly: same outputs,
+//! verified with t3/verifica_rust_v3.py. Character classes follow Python's definitions (str.isalpha, re \w, \d, \s).
 
-use std::collections::{HashMap, HashSet};
+use std::collections::HashMap;
 use unicode_general_category::{get_general_category, GeneralCategory as G};
 use unicode_normalization::UnicodeNormalization;
 
@@ -175,13 +175,26 @@ pub fn pre_tokenizza(c: &[char]) -> Vec<(usize, usize)> {
 
 // ------------------------------------------------------------ table
 
+/// lemma, UPOS, features
+type Analisi = (String, String, String);
+
+/// Backoff for unseen pairs: class of the neighbour -> type of analysis -> score.
+#[derive(serde::Deserialize)]
+struct Generici {
+    prima: HashMap<String, HashMap<String, i32>>,
+    dopo: HashMap<String, HashMap<String, i32>>,
+}
+
 #[derive(serde::Deserialize)]
 struct FileTabella {
     tabella: HashMap<String, u32>,
     minuscole: HashMap<String, u32>,
-    ambigue: Vec<String>,
-    prima: Vec<(String, String, u32)>,
-    dopo: Vec<(String, String, u32)>,
+    omografi: HashMap<String, (Vec<u32>, Vec<i32>)>,
+    prima: Vec<(String, String, Vec<i32>)>,
+    dopo: Vec<(String, String, Vec<i32>)>,
+    generici: Generici,
+    tronchi: HashMap<String, Analisi>,
+    code: HashMap<String, (Vec<String>, Vec<Analisi>)>,
     lemmi: Vec<String>,
     tratti: Vec<String>,
     upos: Vec<String>,
@@ -204,9 +217,12 @@ pub struct Codifica {
 pub struct Morfeo {
     tabella: HashMap<String, u32>,
     minuscole: HashMap<String, u32>,
-    ambigue: HashSet<String>,
-    prima: HashMap<(String, String), u32>,
-    dopo: HashMap<(String, String), u32>,
+    omografi: HashMap<String, (Vec<u32>, Vec<i32>)>,
+    prima: HashMap<(String, String), Vec<i32>>,
+    dopo: HashMap<(String, String), Vec<i32>>,
+    generici: Generici,
+    tronchi: HashMap<String, Analisi>,
+    code: HashMap<String, (Vec<String>, Vec<Analisi>)>,
     voci: Vec<(Vec<String>, Vec<(String, String, String)>)>,
     id_lemma: HashMap<String, i64>,
     id_tratto: HashMap<String, i64>,
@@ -229,6 +245,14 @@ fn maiuscole(s: &str) -> i64 {
     3
 }
 
+/// Type of an analysis: UPOS and non-finite verb form of its first word.
+fn tipo(a: &Analisi) -> String {
+    match a.2.split('|').find(|x| x.starts_with("VerbForm=") && *x != "VerbForm=Fin") {
+        Some(x) => format!("{}:{}", a.1, &x[9..]),
+        None => a.1.clone(),
+    }
+}
+
 pub fn ngrammi(lemma: &str) -> Vec<u32> {
     let s: Vec<char> = format!("<{lemma}>").chars().collect();
     let mut g = Vec::new();
@@ -249,7 +273,10 @@ impl Morfeo {
         Ok(Morfeo {
             tabella: f.tabella,
             minuscole: f.minuscole,
-            ambigue: f.ambigue.into_iter().collect(),
+            omografi: f.omografi,
+            generici: f.generici,
+            tronchi: f.tronchi,
+            code: f.code,
             prima: f.prima.into_iter().map(|(a, b, v)| ((a, b), v)).collect(),
             dopo: f.dopo.into_iter().map(|(a, b, v)| ((a, b), v)).collect(),
             id_lemma: indice(&f.lemmi, 0),
@@ -273,23 +300,74 @@ impl Morfeo {
         None
     }
 
+    /// Adds the scores of one neighbour: those of the pair if seen, otherwise those of the neighbour's class.
+    fn somma(&self, p: &mut [i32], voci: &[u32], coppia: Option<&Vec<i32>>, gen: &HashMap<String, HashMap<String, i32>>, w: &str, prima: bool) {
+        if let Some(x) = coppia {
+            p.iter_mut().zip(x).for_each(|(a, b)| *a += b);
+            return;
+        }
+        let classe = match self.minuscole.get(w) {
+            None => w.to_string(),
+            Some(&k) => {
+                let an = &self.voci[k as usize].1;
+                let (l, u, _) = if prima { &an[an.len() - 1] } else { &an[0] };
+                if ["AUX", "DET", "ADP", "PRON", "SCONJ", "CCONJ", "PUNCT"].contains(&u.as_str()) { format!("{u}:{l}") } else { u.clone() }
+            }
+        };
+        if let Some(g) = gen.get(&classe) {
+            for (a, &v) in p.iter_mut().zip(voci) {
+                *a += g.get(&tipo(&self.voci[v as usize].1[0])).copied().unwrap_or(0);
+            }
+        }
+    }
+
+    /// Verb with clitics not in the table: known truncated infinitive or gerund + known clitic group.
+    fn dividi(&self, s: &str) -> Option<Vec<Parola>> {
+        let c: Vec<char> = s.chars().collect();
+        let b: Vec<char> = s.to_lowercase().chars().collect();
+        if b.len() != c.len() {
+            return None;
+        }
+        for i in (3..(b.len() + 1).saturating_sub(2)).rev() {
+            let Some(t) = self.tronchi.get(&b[..i].iter().collect::<String>()) else { continue };
+            let Some((forme, an)) = self.code.get(&b[i..].iter().collect::<String>()) else { continue };
+            let mut out = vec![(c[..i].iter().collect(), t.0.clone(), t.1.clone(), t.2.clone())];
+            let mut j = i;
+            for (f, (l, u, t)) in forme.iter().zip(an) {
+                let n = f.chars().count();
+                out.push((c[j..j + n].iter().collect(), l.clone(), u.clone(), t.clone()));
+                j += n;
+            }
+            return Some(out);
+        }
+        None
+    }
+
     /// Tokens in Stanza's format (text, start, end, words); the text is repaired here, as in Compilatore.token.
     pub fn token(&self, testo: &str) -> Vec<(String, usize, usize, Vec<Parola>)> {
         let c: Vec<char> = ripara(testo).chars().collect();
         let ss: Vec<(String, usize, usize)> = pre_tokenizza(&c).into_iter().map(|(a, b)| (c[a..b].iter().collect(), a, b)).collect();
         let mut out = Vec::with_capacity(ss.len());
         for (i, (s, a, b)) in ss.iter().enumerate() {
-            let mut v = None;
-            if self.ambigue.contains(s) {
-                let p = if i > 0 { ss[i - 1].0.to_lowercase() } else { "<s>".into() };
-                v = self.prima.get(&(p, s.clone())).copied();
-                if v.is_none() {
-                    let d = if i + 1 < ss.len() { ss[i + 1].0.to_lowercase() } else { "</s>".into() };
-                    v = self.dopo.get(&(s.clone(), d)).copied();
+            let v = match self.omografi.get(s) {
+                None => self.cerca(s),
+                Some((voci, base)) => {
+                    let w1 = if i > 0 { ss[i - 1].0.to_lowercase() } else { "<s>".into() };
+                    let w2 = if i + 1 < ss.len() { ss[i + 1].0.to_lowercase() } else { "</s>".into() };
+                    let mut p = base.clone();
+                    self.somma(&mut p, voci, self.prima.get(&(w1.clone(), s.clone())), &self.generici.prima, &w1, true);
+                    self.somma(&mut p, voci, self.dopo.get(&(s.clone(), w2.clone())), &self.generici.dopo, &w2, false);
+                    let mut k = 0; // first maximum
+                    for (q, x) in p.iter().enumerate() {
+                        if *x > p[k] {
+                            k = q;
+                        }
+                    }
+                    Some(voci[k])
                 }
-            }
-            let ws = match v.or_else(|| self.cerca(s)) {
-                None => vec![(s.clone(), s.to_lowercase(), "_".into(), String::new())],
+            };
+            let ws = match v {
+                None => self.dividi(s).unwrap_or_else(|| vec![(s.clone(), s.to_lowercase(), "_".into(), String::new())]),
                 Some(k) => {
                     let (forme, an) = &self.voci[k as usize];
                     forme.iter().zip(an).map(|(f, (l, u, t))| (f.clone(), l.clone(), u.clone(), t.clone())).collect()
@@ -300,7 +378,7 @@ impl Morfeo {
         out
     }
 
-    /// Like morfeo_v2.codifica for one text: space-separated words on the repaired text, tokens on the text repaired
+    /// Like morfeo_v3.codifica for one text: space-separated words on the repaired text, tokens on the text repaired
     /// again (Compilatore.token repairs in turn). New out-of-vocabulary lemmas go into the n-gram table.
     pub fn codifica(&mut self, testo: &str) -> Codifica {
         let t = ripara(testo);

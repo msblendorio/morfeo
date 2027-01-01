@@ -224,26 +224,35 @@ def t3d():
             st = [leggi(x / "stsb_f1.json")["test"] for x in ds]; mr = [leggi(x / "misure_f1.json")["mrr10"] for x in ds]
         else:
             st = [leggi(x / "stsb.json")["dopo"]["test"] for x in ds]; mr = [leggi(x / "mmarcodev.json")["mrr10"] for x in ds]
-        v = {k: [leggi(x / f"{k}.json") for x in ds if (x / f"{k}.json").exists()] for k in ("t3d", "v2")}
-        s = {"s": media(st), "s1": media([e["stsb"]["test"] for e in v["t3d"]]), "s2": media([e["stsb"]["test"] for e in v["v2"]]),
-             "m": media(mr), "m1": media([e["mrr10"] for e in v["t3d"]]), "m2": media([e["mrr10"] for e in v["v2"]])}
+        v = {k: [leggi(x / f"{k}.json") for x in ds if (x / f"{k}.json").exists()] for k in ("t3d", "v2", "v3")}
+        s = {"s": media(st), "s1": media([e["stsb"]["test"] for e in v["t3d"]]), "s2": media([e["stsb"]["test"] for e in v["v2"]]), "s3": media([e["stsb"]["test"] for e in v["v3"]]),
+             "m": media(mr), "m1": media([e["mrr10"] for e in v["t3d"]]), "m2": media([e["mrr10"] for e in v["v2"]]), "m3": media([e["mrr10"] for e in v["v3"]])}
         d[m] = s
         for k, x in s.items():
-            if x is not None: num(f"treD{m}{k.replace('1', 'Uno').replace('2', 'Due').replace('s', 'St').replace('m', 'Mrr')}", x, 2)
-        corpo.append(f"{nome} & {f(s['s'])} & {f(s['s1'])} & {f(s['s2'])} & {f(s['m'])} & {f(s['m1'])} & {f(s['m2'])}")
+            if x is not None: num(f"treD{m}{k.replace('1', 'Uno').replace('2', 'Due').replace('3', 'Tre').replace('s', 'St').replace('m', 'Mrr')}", x, 2)
+        corpo.append(f"{nome} & {f(s['s'])} & {f(s['s1'])} & {f(s['s2'])} & {f(s['s3'])} & {f(s['m'])} & {f(s['m1'])} & {f(s['m2'])} & {f(s['m3'])}")
     for m in ("Lemma", "E"):  # the two decisive models of criterion D (v1, i.e. the protocol's table)
         num(f"treD{m}DiffSt", d[m]["s1"] - d[m]["s"], 2); num(f"treD{m}DiffMrr", d[m]["m1"] - d[m]["m"], 2)
         if d[m]["m2"] is not None:
             num(f"treD{m}DiffMrrDue", d[m]["m2"] - d[m]["m"], 2); num(f"treD{m}DiffStDue", d[m]["s2"] - d[m]["s"], 2)
+        num(f"treD{m}DiffMrrTre", d[m]["m3"] - d[m]["m"], 2); num(f"treD{m}DiffStTre", d[m]["s3"] - d[m]["s"], 2)
+    for ver, mv in (("v2", "Due"), ("v3", "Tre")):
+        num(f"treDEUnoWic{mv}", media([leggi(x / f"wic_{ver}.json")["accuratezza_test"] for x in sorted(E.glob("efatt-f1-s*-lr0.003"))]), 1)
     acc = leggi(R / "t3/risultati-morfeo-v2.json")
     for g, m in (("wikipedia_val", "Wiki"), ("web_mmarco_sviluppo", "Web")):
         for ver, mv in (("v1", "Uno"), ("v2", "Due")):
             num(f"treDAcc{m}{mv}", acc[g][ver]["analisi_complete_ritrovate"], 1)
             num(f"treDLem{m}{mv}", acc[g][ver]["lemmi_ritrovati"], 1)
-    v2 = leggi(R / "t3/risultati-velocita-v2.json")
-    num("treDVelDue", f"{round(v2['v2'], -3):,.0f}".replace(",", "{,}"))
-    num("treDVelRust", f"{round(v2['v2_rust'], -3):,.0f}".replace(",", "{,}"))
-    ver = leggi(R / "t3/risultati-verifica-rust.json")
+    tar = leggi(R / "t3/risultati-taratura-v3.json"); V3 = "soglia0.95 m1.0 generici1"  # chosen variant
+    for g, m in (("wikipedia_val", "Wiki"), ("web_mmarco_sviluppo", "Web")):
+        num(f"treDAcc{m}Tre", tar[g][V3]["analisi_complete_ritrovate"], 1)
+    for tb, m in (("isdt", "Isdt"), ("vit", "Vit")):
+        for ver, mv in (("v2", "Due"), (V3, "Tre")):
+            num(f"treDOro{m}{mv}", tar["oro_ud_sviluppo"][tb][ver]["lemma+UPOS"], 1)
+    v3 = leggi(R / "t3/risultati-velocita-v3.json")
+    num("treDVelDue", f"{round(v3['v3'], -3):,.0f}".replace(",", "{,}"))
+    num("treDVelRust", f"{round(v3['v3_rust'], -3):,.0f}".replace(",", "{,}"))
+    ver = leggi(R / "t3/risultati-verifica-rust-v3.json")
     assert all(x["testi_diversi"] == 0 and x["tabella_oov_uguale"] for x in ver.values())
     num("treDRustTesti", f"{sum(x['testi'] for x in ver.values()):,}".replace(",", "{,}"))
     num("treDRustPos", sum(x["posizioni"] for x in ver.values()) / 1e6, 0)
@@ -251,10 +260,10 @@ def t3d():
     num("treDVelVuota", f"{round(vel['parole_al_secondo_memoria_vuota'], -3):,.0f}".replace(",", "{,}"))
     num("treDVelPiena", f"{round(vel['parole_al_secondo_memoria_piena'], -3):,.0f}".replace(",", "{,}"))
     tabella("t3d", r"Compiled \textsc{Morfeo} (Section~\ref{sec:t3d}): the same weights read the test texts analysed by the analyzer (A), "
-            r"by the table fixed in the protocol (v1) or by the revised table (v2, exploratory). STS-B Italian test and MRR@10 on mMARCO "
+            r"by the table fixed in the protocol (v1) or by the two revised tables (v2 and v3, exploratory). STS-B Italian test and MRR@10 on mMARCO "
             r"Italian dev, mean over 3 seeds. $^*$Decisive models of criterion~D.",
-            "tab:t3d", "lcccccc", r"& \multicolumn{3}{c}{STS-B test} & \multicolumn{3}{c}{MRR@10} \\ \cmidrule(lr){2-4}\cmidrule(lr){5-7} "
-            r"Model & A & v1 & v2 & A & v1 & v2", corpo)
+            "tab:t3d", "lcccccccc", r"& \multicolumn{4}{c}{STS-B test} & \multicolumn{4}{c}{MRR@10} \\ \cmidrule(lr){2-5}\cmidrule(lr){6-9} "
+            r"Model & A & v1 & v2 & v3 & A & v1 & v2 & v3", corpo)
 
 
 def costo():
@@ -272,7 +281,7 @@ def costo():
     v3d = json.loads((R / "t3/risultati-t3d-velocita.json").read_text())
     num("treDSuAnalizzatore", f"{round(v3d['parole_al_secondo_memoria_vuota'] / an, -1):,.0f}".replace(",", "{,}"))
     num("treDSottoBpe", vel["bpe"] / v3d["parole_al_secondo_memoria_vuota"], 1)
-    rust = json.loads((R / "t3/risultati-velocita-v2.json").read_text())["v2_rust"]
+    rust = json.loads((R / "t3/risultati-velocita-v3.json").read_text())["v3_rust"]
     num("costoRustSuAnalizzatore", f"{round(rust / an, -1):,.0f}".replace(",", "{,}"))
     num("costoRustSottoBpe", vel["bpe"] / rust, 1)
     # positions per word (space-separated words in the validation set) and e5's 510-position limit
