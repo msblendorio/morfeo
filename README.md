@@ -6,7 +6,7 @@
 
 A morphological analyzer splits text into syntactic words (clitic pronouns are separated from their verbs), and each word takes one position. Its vector is the sum of a lemma embedding and embeddings for part of speech, morphological features and capitalisation. The vocabulary lists these ingredients (about 32,000 entries), not fragments of text.
 
-This repository contains the research code of the paper *MORFEO: Replacing the Tokenizer for Italian Text Embeddings* (Michele Sblendorio, 2027; link to follow), published as it was used for the experiments. File, function and variable names are in Italian; comments and docstrings are in English.
+This repository contains the research code of the paper *MORFEO: Replacing the Tokenizer for Italian Text Embeddings* (Michele Sblendorio, 2027; [doi:10.5281/zenodo.25893599](https://doi.org/10.5281/zenodo.25893599)), published as it was used for the experiments. File, function and variable names are in Italian; comments and docstrings are in English.
 
 ## Layout
 
@@ -51,7 +51,18 @@ The header image is a pencil-sketch rendering of a photograph of Jean-Antoine Ho
 
 ## Citation
 
-If you use this code, please cite it (`CITATION.cff`). BibTeX for the paper will be added on publication.
+If you use this code, please cite the paper (see also `CITATION.cff`):
+
+```bibtex
+@misc{sblendorio2027morfeo,
+  title     = {MORFEO: Replacing the Tokenizer for Italian Text Embeddings},
+  author    = {Sblendorio, Michele},
+  year      = {2027},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.25893599},
+  url       = {https://doi.org/10.5281/zenodo.25893599}
+}
+```
 
 ## Use of generative AI
 
